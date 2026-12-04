@@ -1,0 +1,14 @@
+test bcrypt_hash_corrupto_es_fallo_y_no_veredicto ... ok
+test bcrypt_acepta_la_clave_correcta_y_rechaza_otra ... ok
+test find_user_devuelve_la_fila_sembrada ... ok
+test find_user_inexistente_o_con_inyeccion_no_devuelve_fila ... ok
+test token_alterado_se_rechaza ... ok
+test token_de_otra_clave_se_rechaza ... ok
+test token_firmado_se_verifica_con_las_mismas_claims ... ok
+test token_sin_firma_alg_none_se_rechaza ... ok
+test token_vencido_se_rechaza ... ok
+test bcrypt_no_acepta_claves_que_solo_coinciden_en_72_bytes ... FAILED
+thread 'bcrypt_no_acepta_claves_que_solo_coinciden_en_72_bytes' (24223) panicked at servidor/tests/confianza.rs:57:5:
+assertion failed: !comprobar_bcrypt(&impostora, &hash).unwrap()
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+error: test failed, to rerun pass `-p servidor --test confianza`

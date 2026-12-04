@@ -1,6 +1,7 @@
 //! Emisión de sesiones: requisitos R1 a R4.
 
 use vstd::prelude::*;
+#[allow(unused_imports)]
 use vstd::string::*;
 
 verus! {

@@ -1,6 +1,13 @@
 [workspace]
-members = ["nucleo", "linea_base"]
+members = ["nucleo", "linea_base", "servidor"]
+default-members = ["nucleo", "servidor"]
 resolver = "2"
 
 [profile.release]
+opt-level = 3
+
+# bcrypt sin optimizar es demasiado lento en pruebas
+[profile.dev.package.bcrypt]
+opt-level = 3
+[profile.dev.package.blowfish]
 opt-level = 3

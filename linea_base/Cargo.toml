@@ -1,0 +1,15 @@
+[package]
+name = "linea_base"
+version = "0.1.0"
+edition = "2021"
+description = "Línea base: transferencia escrita sin PDD, contra la misma especificación"
+
+[dependencies]
+vstd = "=0.0.0-2026-11-29-0413"
+nucleo = { path = "../nucleo" }
+
+[package.metadata.verus]
+verify = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(verus_only)'] }

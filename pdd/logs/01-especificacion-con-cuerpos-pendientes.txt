@@ -1,0 +1,68 @@
+error: postcondition not satisfied
+   --> nucleo/src/libro.rs:106:13
+    |
+106 |               bien_formado(cuentas@) ==> r is Some,
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+107 | /     {
+108 | |         // PENDIENTE
+109 | |         None
+110 | |     }
+    | |_____- at the end of the function body
+
+error: postcondition not satisfied
+   --> nucleo/src/libro.rs:137:13
+    |
+137 |               bien_formado(final(self)@),
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+140 | /     {
+141 | |         // PENDIENTE
+142 | |         Err(ErrorOp::Prohibido)
+143 | |     }
+    | |_____- at the end of the function body
+
+error: postcondition not satisfied
+   --> nucleo/src/libro.rs:139:13
+    |
+139 |               transferencia_valida(old(self)@, *actor, destino, monto, ahora) ==> r is Ok,
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+140 | /     {
+141 | |         // PENDIENTE
+142 | |         Err(ErrorOp::Prohibido)
+143 | |     }
+    | |_____- at the end of the function body
+
+error: postcondition not satisfied
+   --> nucleo/src/libro.rs:162:13
+    |
+162 |               bien_formado(final(self)@),
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+165 | /     {
+166 | |         // PENDIENTE
+167 | |         Err(ErrorOp::Prohibido)
+168 | |     }
+    | |_____- at the end of the function body
+
+error: postcondition not satisfied
+   --> nucleo/src/libro.rs:164:13
+    |
+164 |               recarga_valida(old(self)@, *actor, destino, monto, ahora) ==> r is Ok,
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+165 | /     {
+166 | |         // PENDIENTE
+167 | |         Err(ErrorOp::Prohibido)
+168 | |     }
+    | |_____- at the end of the function body
+
+error: postcondition not satisfied
+   --> nucleo/src/login.rs:77:9
+    |
+ 77 |         (nombre@.len() == 0 || clave@.len() == 0) ==> (r matches Err(e) && e is CamposVacios),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+103 |     Err(ErrorLogin::Sistema)
+    |     ------------------------ at the end of the function body
+
+verification results:: 8 verified, 4 errors
+error: could not compile `nucleo` (lib) due to 6 previous errors

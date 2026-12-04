@@ -84,6 +84,35 @@ pub open spec fn recarga_valida(s: Seq<Cuenta>, actor: Claims, destino: u64, mon
     &&& saldo_de(s, destino) + monto <= SALDO_MAXIMO
 }
 
+// ---------- Lemas ----------
+
+/// Cambiar una cuenta cambia el total exactamente en la diferencia de saldos.
+proof fn lema_total_actualizado(s: Seq<Cuenta>, i: int, c: Cuenta)
+    requires
+        0 <= i < s.len(),
+    ensures
+        total(s.update(i, c)) == total(s) - s[i].saldo + c.saldo,
+    decreases s.len(),
+{
+    if i == s.len() - 1 {
+        assert(s.update(i, c).drop_last() =~= s.drop_last());
+    } else {
+        lema_total_actualizado(s.drop_last(), i, c);
+        assert(s.update(i, c).drop_last() =~= s.drop_last().update(i, c));
+    }
+}
+
+/// Con ids únicos, `saldo_de` es el saldo de la posición que tiene ese id.
+proof fn lema_saldo_de(s: Seq<Cuenta>, i: int)
+    requires
+        ids_unicos(s),
+        0 <= i < s.len(),
+    ensures
+        existe(s, s[i].id),
+        saldo_de(s, s[i].id) == s[i].saldo,
+{
+}
+
 impl View for Libro {
     type V = Seq<Cuenta>;
 
@@ -105,8 +134,75 @@ impl Libro {
             // [N2] Toda entrada bien formada se acepta.
             bien_formado(cuentas@) ==> r is Some,
     {
-        // PENDIENTE
+        let n = cuentas.len();
+        let mut i: usize = 0;
+        while i < n
+            invariant
+                n == cuentas@.len(),
+                i <= n,
+                forall|k: int| 0 <= k < i ==> #[trigger] cuentas@[k].saldo <= SALDO_MAXIMO,
+                forall|a: int, b: int|
+                    0 <= a < i && 0 <= b < n && #[trigger] cuentas@[a].id == #[trigger] cuentas@[b].id ==> a == b,
+            decreases n - i,
+        {
+            if cuentas[i].saldo > SALDO_MAXIMO {
+                return None;
+            }
+            let mut j: usize = 0;
+            while j < n
+                invariant
+                    n == cuentas@.len(),
+                    i < n,
+                    j <= n,
+                    forall|b: int| 0 <= b < j && #[trigger] cuentas@[b].id == cuentas@[i as int].id ==> b == i,
+                decreases n - j,
+            {
+                if j != i && cuentas[j].id == cuentas[i].id {
+                    return None;
+                }
+                j += 1;
+            }
+            i += 1;
+        }
+        Some(Libro { cuentas })
+    }
+
+    fn posicion(&self, id: u64) -> (r: Option<usize>)
+        ensures
+            r matches Some(i) ==> i < self@.len() && self@[i as int].id == id,
+            r is None ==> !existe(self@, id),
+    {
+        let mut i: usize = 0;
+        while i < self.cuentas.len()
+            invariant
+                i <= self.cuentas@.len(),
+                forall|k: int| 0 <= k < i ==> #[trigger] self.cuentas@[k].id != id,
+            decreases self.cuentas@.len() - i,
+        {
+            if self.cuentas[i].id == id {
+                return Some(i);
+            }
+            i += 1;
+        }
         None
+    }
+
+    fn copia(&self) -> (r: Vec<Cuenta>)
+        ensures
+            r@ == self@,
+    {
+        let mut r: Vec<Cuenta> = Vec::new();
+        let mut i: usize = 0;
+        while i < self.cuentas.len()
+            invariant
+                i <= self.cuentas@.len(),
+                r@ =~= self.cuentas@.take(i as int),
+            decreases self.cuentas@.len() - i,
+        {
+            r.push(self.cuentas[i]);
+            i += 1;
+        }
+        r
     }
 
     pub fn cuentas(&self) -> (r: &Vec<Cuenta>)
@@ -138,8 +234,56 @@ impl Libro {
             // [T7] Toda transferencia válida se ejecuta.
             transferencia_valida(old(self)@, *actor, destino, monto, ahora) ==> r is Ok,
     {
-        // PENDIENTE
-        Err(ErrorOp::Prohibido)
+        proof {
+            use_type_invariant(&*self);
+        }
+        if ahora >= actor.exp {
+            return Err(ErrorOp::SesionVencida);
+        }
+        if monto == 0 {
+            return Err(ErrorOp::MontoInvalido);
+        }
+        let origen = actor.user_id;
+        if origen == destino {
+            return Err(ErrorOp::MismaCuenta);
+        }
+        let i = match self.posicion(origen) {
+            Some(i) => i,
+            None => return Err(ErrorOp::CuentaInexistente),
+        };
+        let j = match self.posicion(destino) {
+            Some(j) => j,
+            None => return Err(ErrorOp::CuentaInexistente),
+        };
+        let saldo_origen = self.cuentas[i].saldo;
+        let saldo_destino = self.cuentas[j].saldo;
+        proof {
+            lema_saldo_de(self@, i as int);
+            lema_saldo_de(self@, j as int);
+        }
+        if saldo_origen < monto {
+            return Err(ErrorOp::SaldoInsuficiente);
+        }
+        if monto > SALDO_MAXIMO - saldo_destino {
+            return Err(ErrorOp::TopeExcedido);
+        }
+        let ghost antes = self@;
+        let debitada = Cuenta { id: origen, saldo: saldo_origen - monto };
+        let abonada = Cuenta { id: destino, saldo: saldo_destino + monto };
+        let mut nuevas = self.copia();
+        nuevas.set(i, debitada);
+        let ghost medio = nuevas@;
+        nuevas.set(j, abonada);
+        proof {
+            lema_total_actualizado(antes, i as int, debitada);
+            lema_total_actualizado(medio, j as int, abonada);
+            assert(ids_unicos(nuevas@));
+            assert(dentro_del_tope(nuevas@));
+            lema_saldo_de(nuevas@, i as int);
+            lema_saldo_de(nuevas@, j as int);
+        }
+        *self = Libro { cuentas: nuevas };
+        Ok(())
     }
 
     pub fn recargar(&mut self, actor: &Claims, destino: u64, monto: u64, ahora: u64) -> (r: Result<(), ErrorOp>)
@@ -163,8 +307,42 @@ impl Libro {
             // [P7] Toda recarga válida se ejecuta.
             recarga_valida(old(self)@, *actor, destino, monto, ahora) ==> r is Ok,
     {
-        // PENDIENTE
-        Err(ErrorOp::Prohibido)
+        proof {
+            use_type_invariant(&*self);
+        }
+        if ahora >= actor.exp {
+            return Err(ErrorOp::SesionVencida);
+        }
+        match actor.rol {
+            Rol::Admin => {},
+            _ => return Err(ErrorOp::Prohibido),
+        }
+        if monto == 0 {
+            return Err(ErrorOp::MontoInvalido);
+        }
+        let j = match self.posicion(destino) {
+            Some(j) => j,
+            None => return Err(ErrorOp::CuentaInexistente),
+        };
+        let saldo = self.cuentas[j].saldo;
+        proof {
+            lema_saldo_de(self@, j as int);
+        }
+        if monto > SALDO_MAXIMO - saldo {
+            return Err(ErrorOp::TopeExcedido);
+        }
+        let ghost antes = self@;
+        let abonada = Cuenta { id: destino, saldo: saldo + monto };
+        let mut nuevas = self.copia();
+        nuevas.set(j, abonada);
+        proof {
+            lema_total_actualizado(antes, j as int, abonada);
+            assert(ids_unicos(nuevas@));
+            assert(dentro_del_tope(nuevas@));
+            lema_saldo_de(nuevas@, j as int);
+        }
+        *self = Libro { cuentas: nuevas };
+        Ok(())
     }
 }
 

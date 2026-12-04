@@ -1,0 +1,30 @@
+verification results:: 2357 verified, 0 errors
+error: value may fail to meet its declared type invariant after mutation (type invariant is checked at end of call to `vstd::std_specs::vec::vec_index_mut`)
+   --> nucleo/src/libro.rs:257:9
+    |
+126 |     spec fn invariante(self) -> bool {
+    |          --------------------------- type invariant declared here
+...
+257 |         self.cuentas[i] = debitada;
+    |         ^^^^
+
+error: value may fail to meet its declared type invariant after mutation (type invariant is checked at end of call to `vstd::std_specs::vec::vec_index_mut`)
+   --> nucleo/src/libro.rs:259:9
+    |
+126 |     spec fn invariante(self) -> bool {
+    |          --------------------------- type invariant declared here
+...
+259 |         self.cuentas[j] = abonada;
+    |         ^^^^
+
+error: value may fail to meet its declared type invariant after mutation (type invariant is checked at end of call to `vstd::std_specs::vec::vec_index_mut`)
+   --> nucleo/src/libro.rs:318:9
+    |
+126 |     spec fn invariante(self) -> bool {
+    |          --------------------------- type invariant declared here
+...
+318 |         self.cuentas[j] = abonada;
+    |         ^^^^
+
+verification results:: 16 verified, 2 errors
+error: could not compile `nucleo` (lib) due to 3 previous errors

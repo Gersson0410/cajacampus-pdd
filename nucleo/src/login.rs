@@ -102,8 +102,28 @@ pub fn flujo_login<B: AuthBackend>(backend: &B, nombre: &str, clave: &str, ahora
         // [L10] RelojFueraDeRango solo si la expiración no cabe en un u64.
         (r matches Err(e) && e is RelojFueraDeRango) ==> ahora + DURACION_SESION_SEG > u64::MAX,
 {
-    // PENDIENTE: cuerpo por escribir y probar (fase pdd-prove).
-    Err(ErrorLogin::CamposVacios)
+    if nombre.unicode_len() == 0 || clave.unicode_len() == 0 {
+        return Err(ErrorLogin::CamposVacios);
+    }
+    let fila = match backend.buscar_usuario(nombre) {
+        Ok(Some(f)) => f,
+        Ok(None) => return Err(ErrorLogin::NoAutorizado),
+        Err(fallo) => return Err(ErrorLogin::Sistema(fallo)),
+    };
+    match backend.comprobar_clave(clave, fila.hash_clave.as_str()) {
+        Ok(true) => {},
+        Ok(false) => return Err(ErrorLogin::NoAutorizado),
+        Err(fallo) => return Err(ErrorLogin::Sistema(fallo)),
+    }
+    let exp = match ahora.checked_add(DURACION_SESION_SEG) {
+        Some(e) => e,
+        None => return Err(ErrorLogin::RelojFueraDeRango),
+    };
+    let claims = Claims { user_id: fila.id, rol: fila.rol, iat: ahora, exp };
+    match backend.firmar_token(&claims) {
+        Ok(token) => Ok(Sesion { token, claims }),
+        Err(fallo) => Err(ErrorLogin::Sistema(fallo)),
+    }
 }
 
 } // verus!

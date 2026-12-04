@@ -1,0 +1,60 @@
+error: postcondition not satisfied
+   --> login_v2_perezoso.rs:84:9
+    |
+ 84 | /         (nombre@.len() > 0 && clave@.len() > 0 && backend.usuario_de(nombre@) is None)
+ 85 | |             ==> (r matches Err(e) && (e is NoAutorizado || e is Sistema)),
+    | |_________________________________________________________________________^ failed this postcondition
+...
+107 | /     if nombre.unicode_len() == 0 || clave.unicode_len() == 0 {
+108 | |         Err(ErrorLogin::CamposVacios)
+109 | |     } else {
+110 | |         Err(ErrorLogin::RelojFueraDeRango)
+111 | |     }
+    | |_____- at the end of the function body
+
+error: postcondition not satisfied
+   --> login_v2_perezoso.rs:87:9
+    |
+ 87 | /         (nombre@.len() > 0 && clave@.len() > 0 && (backend.usuario_de(nombre@) matches Some(f)
+ 88 | |             && backend.hash_legible(f.hash_clave@) && !backend.clave_coincide(clave@, f.hash_clave@)))
+ 89 | |             ==> (r matches Err(e) && (e is NoAutorizado || e is Sistema)),
+    | |_________________________________________________________________________^ failed this postcondition
+...
+107 | /     if nombre.unicode_len() == 0 || clave.unicode_len() == 0 {
+108 | |         Err(ErrorLogin::CamposVacios)
+109 | |     } else {
+110 | |         Err(ErrorLogin::RelojFueraDeRango)
+111 | |     }
+    | |_____- at the end of the function body
+
+error: postcondition not satisfied
+   --> login_v2_perezoso.rs:95:9
+    |
+ 95 | /         (nombre@.len() > 0 && clave@.len() > 0 && (backend.usuario_de(nombre@) matches Some(f)
+ 96 | |             && !backend.hash_legible(f.hash_clave@)))
+ 97 | |             ==> (r matches Err(e) && e is Sistema),
+    | |__________________________________________________^ failed this postcondition
+...
+107 | /     if nombre.unicode_len() == 0 || clave.unicode_len() == 0 {
+108 | |         Err(ErrorLogin::CamposVacios)
+109 | |     } else {
+110 | |         Err(ErrorLogin::RelojFueraDeRango)
+111 | |     }
+    | |_____- at the end of the function body
+
+error: postcondition not satisfied
+   --> login_v2_perezoso.rs:103:9
+    |
+103 |           (r matches Err(e) && e is RelojFueraDeRango) ==> ahora + DURACION_SESION_SEG > u64::MAX,
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+107 | /     if nombre.unicode_len() == 0 || clave.unicode_len() == 0 {
+108 | |         Err(ErrorLogin::CamposVacios)
+109 | |     } else {
+110 | |         Err(ErrorLogin::RelojFueraDeRango)
+111 | |     }
+    | |_____- at the end of the function body
+
+verification results:: 3 verified, 1 errors
+error: aborting due to 4 previous errors
+

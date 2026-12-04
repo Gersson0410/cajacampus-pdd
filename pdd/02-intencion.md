@@ -9,7 +9,7 @@ formalizan o con las pruebas que lo comprueban empíricamente.
 |------|-----------------------------|--------------------|
 | R1 | Solo se obtiene sesión con la contraseña correcta. | L1, L2, L4, L5, L7 |
 | R2 | Solo las cuentas de administrador obtienen sesión de administrador. | L3 |
-| R3 | A quien tiene la clave correcta no se le rechaza (salvo fallo del sistema). | L6 |
+| R3 | A quien tiene la clave correcta no se le rechaza (salvo fallo real del sistema). | L6, L10 |
 | R4 | El token entregado corresponde a esas *claims* y vence en 1 hora. | L8, L9 |
 | R5 | Nadie debita una cuenta que no es suya, ni con sesión vencida. | T3, T4, T5 (origen = `claims.user_id`) |
 | R6 | Un saldo nunca queda negativo ni supera el tope. | T4, T6, P6 |

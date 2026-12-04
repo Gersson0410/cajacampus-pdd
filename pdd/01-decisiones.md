@@ -18,3 +18,9 @@ corresponde al desarrollador antes de integrar (ver `07-recibo.md`).
 | D6 | ¿Qué pasa con las precondiciones en la frontera? | A: `requires` en funciones públicas · B: sin `requires`; invariante de tipo y constructor verificado | **B**. El código no verificado que llama al núcleo no puede violar una precondición. |
 | D7 | ¿Cuánto dura una sesión? | 1 hora · 24 horas | **1 hora**. Expirada cuando `ahora >= exp`. |
 | D8 | ¿Quién puede recargar? | cualquiera · solo administrador | **Solo administrador**. |
+
+## Decisión surgida durante `pdd-prove`
+
+| # | Pregunta | Opciones | Elegida y motivo |
+|---|----------|----------|------------------|
+| D9 | La primera especificación del login la cumple un código inútil que siempre responde "fallo de sistema" (`logs/02-hueco-login-perezoso-verifica.txt`). ¿Cómo se cierra el hueco? | A: dejarlo y cubrirlo con tests · B: que el fallo de sistema solo pueda construirse a partir de un fallo real del backend (tipo asociado `Fallo`), y pasar el reloj como parámetro | **B**. Es un **refuerzo** del contrato: se añade L10 y se endurecen L6 y L9. |

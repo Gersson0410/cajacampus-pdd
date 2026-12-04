@@ -13,3 +13,11 @@ Cada fila corresponde a una ejecución real de Verus 0.2026.11.29.f823b28.
 | 4 | Actualizar una copia, probar sus propiedades y reconstruir el `Libro` | **20 verificadas, 0 errores** | `logs/06-…` |
 
 En ningún paso se debilitó un contrato. El único cambio de especificación (D9) la hizo más estricta.
+
+## Después de la revisión de brechas
+
+| Paso | Cambio | Resultado | Evidencia |
+|------|--------|-----------|-----------|
+| 5 | G2: límite de 72 bytes en la envoltura de bcrypt | La prueba que fallaba pasa | `logs/09` |
+| 6 | Mutación de las 26 cláusulas | 26 rechazados, 0 supervivientes | `logs/10` |
+| 7 | G3: `simular_comprobacion` cuando el usuario no existe | Se vuelve a verificar (20/0) y se repite la mutación | `logs/12`, `logs/13`, `logs/14` |

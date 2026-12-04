@@ -1,0 +1,8 @@
+  ok  clave errónea: no hay sesión
+  ok  estudiante entra y no ve el panel de administración
+  ok  transferencia válida actualiza el saldo
+  ok  autotransferencia rechazada sin crear dinero
+  ok  sin saldo: rechazo sin cambios
+  ok  administrador ve el total del sistema
+  ok  la recarga sube el total exactamente en S/ 40.00
+E2E: todos los pasos pasaron

@@ -1,0 +1,36 @@
+# Fase 3 · pdd-ship — la prueba formal bloquea la integración igual que un test roto.
+name: pdd
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    env:
+      VERUS: 0.2026.11.29.f823b28
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust
+        run: rustup toolchain install 1.100.0 --profile minimal
+      - name: Verus
+        run: |
+          curl -sSfL -o verus.zip "https://github.com/verus-lang/verus/releases/download/release/$VERUS/verus-$VERUS-x86-linux.zip"
+          unzip -q verus.zip -d "$HOME"
+          echo "$HOME/verus-x86-linux" >> "$GITHUB_PATH"
+      - name: Verificación formal del núcleo
+        run: ./scripts/verificar.sh
+      - name: La línea base debe ser rechazada
+        run: |
+          if cargo verus verify -p linea_base; then
+            echo "La línea base no debería verificar"; exit 1
+          fi
+      - name: Comprobación por mutación
+        run: python3 scripts/mutacion.py
+      - name: Pruebas de la frontera confiable y de la API
+        run: cargo test -p servidor
+      - name: Prueba en navegador
+        run: |
+          pip install playwright && playwright install --with-deps chromium
+          cargo build -p servidor && python3 e2e/test_e2e.py

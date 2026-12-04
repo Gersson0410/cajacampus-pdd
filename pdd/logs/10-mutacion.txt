@@ -1,0 +1,27 @@
+L1   rechazado en su cláusula                   1.7s  fallan: L1  | postcondition not satisfied
+L2   rechazado en su cláusula                   1.7s  fallan: L2,L5  | postcondition not satisfied
+L3   rechazado en su cláusula                   1.6s  fallan: L3  | postcondition not satisfied
+L4   rechazado en su cláusula                   1.8s  fallan: L4  | postcondition not satisfied
+L5   rechazado en su cláusula                   1.8s  fallan: L5  | postcondition not satisfied
+L6   rechazado en su cláusula                   1.8s  fallan: L6  | postcondition not satisfied
+L7   rechazado en su cláusula                   1.3s  fallan: L7  | postcondition not satisfied
+L8   rechazado en su cláusula                   1.3s  fallan: L3,L8  | postcondition not satisfied
+L9   rechazado en su cláusula                   1.6s  fallan: L9  | postcondition not satisfied
+L10  rechazado en su cláusula                   1.8s  fallan: L10  | postcondition not satisfied
+N1   rechazado en su cláusula                   1.7s  fallan: N1  | postcondition not satisfied
+N2   rechazado en su cláusula                   1.9s  fallan: N2  | postcondition not satisfied
+T1   rechazado en su cláusula                   1.7s  fallan: T1,T2  | postcondition not satisfied
+T2   rechazado en su cláusula                   1.8s  fallan: T2,T3,T4  | postcondition not satisfied
+T3   rechazado en su cláusula                   1.6s  fallan: T3  | postcondition not satisfied
+T4   rechazado en su cláusula                   1.7s  fallan: T2,T4  | postcondition not satisfied
+T5   rechazado en su cláusula                   2.4s  fallan: T2,T5  | postcondition not satisfied
+T6   rechazado antes (invariante o aserción)    1.5s  fallan: -  | assertion failed
+T7   rechazado en su cláusula                   1.5s  fallan: T7  | postcondition not satisfied
+P1   rechazado en su cláusula                   1.4s  fallan: P1  | postcondition not satisfied
+P2   rechazado en su cláusula                   1.6s  fallan: P2,P5  | postcondition not satisfied
+P3   rechazado en su cláusula                   1.6s  fallan: P3,P4  | postcondition not satisfied
+P4   rechazado en su cláusula                   1.7s  fallan: P4,P7  | assertion failed; postcondition not satisfied
+P5   rechazado en su cláusula                   1.6s  fallan: P5  | postcondition not satisfied
+P6   rechazado antes (invariante o aserción)    1.5s  fallan: -  | assertion failed
+P7   rechazado en su cláusula                   1.6s  fallan: P7  | postcondition not satisfied
+**26 mutantes · 26 rechazados · 24 señalando su cláusula objetivo · 0 supervivientes**

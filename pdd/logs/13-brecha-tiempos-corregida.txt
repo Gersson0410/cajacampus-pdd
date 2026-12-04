@@ -1,0 +1,3 @@
+Tiempo de respuesta de un login rechazado (401), mediana de 30 peticiones
+  usuario inexistente :    62.4 ms
+  usuario existente   :    62.0 ms

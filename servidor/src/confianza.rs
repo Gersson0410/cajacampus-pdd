@@ -6,7 +6,11 @@ use jsonwebtoken::{decode, encode, Algorithm, DecodingKey, EncodingKey, Header, 
 use nucleo::login::{AuthBackend, Claims, FilaUsuario, Rol};
 use rusqlite::{Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
+use std::sync::OnceLock;
 use std::time::{SystemTime, UNIX_EPOCH};
+
+/// Costo de bcrypt de la aplicación.
+pub const COSTO_BCRYPT: u32 = 10;
 
 /// bcrypt solo usa los primeros 72 bytes de una contraseña.
 const MAX_BYTES_CLAVE: usize = 72;
@@ -64,6 +68,12 @@ impl AuthBackend for BackendSqlite<'_> {
 
     fn comprobar_clave(&self, clave: &str, hash: &str) -> Result<bool, Fallo> {
         comprobar_bcrypt(clave, hash)
+    }
+
+    fn simular_comprobacion(&self, clave: &str) {
+        static SENUELO: OnceLock<String> = OnceLock::new();
+        let hash = SENUELO.get_or_init(|| bcrypt::hash("senuelo", COSTO_BCRYPT).unwrap_or_default());
+        let _ = std::hint::black_box(comprobar_bcrypt(clave, hash));
     }
 
     fn firmar_token(&self, claims: &Claims) -> Result<String, Fallo> {

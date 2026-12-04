@@ -10,7 +10,7 @@ async fn main() {
         .map(String::into_bytes)
         .unwrap_or_else(|_| rand::random::<[u8; 32]>().to_vec());
 
-    datos::inicializar(&ruta_bd, 10).expect("no se pudo preparar la base de datos");
+    datos::inicializar(&ruta_bd, servidor::confianza::COSTO_BCRYPT).expect("no se pudo preparar la base de datos");
     let estado = Arc::new(api::Estado { ruta_bd, secreto });
     let direccion = format!("127.0.0.1:{puerto}");
     let escucha = tokio::net::TcpListener::bind(&direccion).await.expect("puerto ocupado");

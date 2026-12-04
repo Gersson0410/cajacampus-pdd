@@ -1,0 +1,321 @@
+[
+ {
+  "clausula": "L1",
+  "defecto": "Acepta la clave vacía",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "L1"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.94
+ },
+ {
+  "clausula": "L2",
+  "defecto": "Ignora una clave errónea",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "L2",
+   "L5"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.38
+ },
+ {
+  "clausula": "L3",
+  "defecto": "Todos reciben rol administrador",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "L3"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.44
+ },
+ {
+  "clausula": "L4",
+  "defecto": "Respuesta distinta para usuario inexistente",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "L4"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.54
+ },
+ {
+  "clausula": "L5",
+  "defecto": "Respuesta distinta para clave errónea",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "L5"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.57
+ },
+ {
+  "clausula": "L6",
+  "defecto": "Rechaza a quien tiene la clave correcta",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "L6"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.29
+ },
+ {
+  "clausula": "L7",
+  "defecto": "Oculta un hash ilegible como clave errónea",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "L7"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.4
+ },
+ {
+  "clausula": "L8",
+  "defecto": "Entrega claims distintas a las firmadas",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "L3",
+   "L8"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.34
+ },
+ {
+  "clausula": "L9",
+  "defecto": "Sesión que nunca vence",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "L9"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.34
+ },
+ {
+  "clausula": "L10",
+  "defecto": "Culpa al reloj sin motivo",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "L10"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.53
+ },
+ {
+  "clausula": "N1",
+  "defecto": "Pierde todas las cuentas al cargar",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "N1"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.51
+ },
+ {
+  "clausula": "N2",
+  "defecto": "Rechaza libros válidos grandes",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "N2"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 2.0
+ },
+ {
+  "clausula": "T1",
+  "defecto": "Un rechazo vacía la cuenta de origen",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "T1",
+   "T2"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.9
+ },
+ {
+  "clausula": "T2",
+  "defecto": "Permite transferirse a uno mismo (crea dinero)",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.79
+ },
+ {
+  "clausula": "T3",
+  "defecto": "No comprueba la expiración de la sesión",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "T3"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.96
+ },
+ {
+  "clausula": "T4",
+  "defecto": "Abona al destino sin debitar al origen",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "T2",
+   "T4"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 2.02
+ },
+ {
+  "clausula": "T5",
+  "defecto": "Toca la cuenta de un tercero",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "T2",
+   "T5"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.6
+ },
+ {
+  "clausula": "T6",
+  "defecto": "No respeta el saldo máximo",
+  "veredicto": "rechazado antes (invariante o aserción)",
+  "clausulas_que_fallan": [],
+  "mensajes": [
+   "assertion failed"
+  ],
+  "segundos": 1.22
+ },
+ {
+  "clausula": "T7",
+  "defecto": "Rechaza transferencias válidas",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "T7"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.34
+ },
+ {
+  "clausula": "P1",
+  "defecto": "Un rechazo vacía la cuenta de destino",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "P1"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.88
+ },
+ {
+  "clausula": "P2",
+  "defecto": "Cualquiera puede recargar",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "P2",
+   "P5"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 2.03
+ },
+ {
+  "clausula": "P3",
+  "defecto": "La recarga no suma el monto",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "P3",
+   "P4"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.86
+ },
+ {
+  "clausula": "P4",
+  "defecto": "La recarga cae en la cuenta del administrador",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "P4",
+   "P7"
+  ],
+  "mensajes": [
+   "assertion failed",
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.97
+ },
+ {
+  "clausula": "P5",
+  "defecto": "Respuesta equivocada para quien no es administrador",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "P5"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.62
+ },
+ {
+  "clausula": "P6",
+  "defecto": "El tope pasa a ser el máximo de u64",
+  "veredicto": "rechazado antes (invariante o aserción)",
+  "clausulas_que_fallan": [],
+  "mensajes": [
+   "assertion failed"
+  ],
+  "segundos": 1.46
+ },
+ {
+  "clausula": "P7",
+  "defecto": "Rechaza recargas válidas",
+  "veredicto": "rechazado en su cláusula",
+  "clausulas_que_fallan": [
+   "P7"
+  ],
+  "mensajes": [
+   "postcondition not satisfied"
+  ],
+  "segundos": 1.92
+ }
+]

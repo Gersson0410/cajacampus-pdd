@@ -67,6 +67,10 @@ pub trait AuthBackend {
             r matches Ok(v) ==> v == self.clave_coincide(clave@, hash@),
     ;
 
+    /// Gasta el mismo tiempo que una comprobación real (brecha G3). No tiene
+    /// contrato: el tiempo de respuesta está fuera de lo que Verus puede probar.
+    fn simular_comprobacion(&self, clave: &str);
+
     fn firmar_token(&self, claims: &Claims) -> (r: Result<String, Self::Fallo>)
         ensures
             r matches Ok(t) ==> t@ == self.token_de(*claims),
@@ -108,7 +112,10 @@ pub fn flujo_login<B: AuthBackend>(backend: &B, nombre: &str, clave: &str, ahora
     }
     let fila = match backend.buscar_usuario(nombre) {
         Ok(Some(f)) => f,
-        Ok(None) => return Err(ErrorLogin::NoAutorizado),
+        Ok(None) => {
+            backend.simular_comprobacion(clave);
+            return Err(ErrorLogin::NoAutorizado);
+        },
         Err(fallo) => return Err(ErrorLogin::Sistema(fallo)),
     };
     match backend.comprobar_clave(clave, fila.hash_clave.as_str()) {

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CajaCampus · demo PDD</title>
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>CajaCampus</h1>
+      <p>Monedero universitario ficticio · demostración de Proof-Driven Development</p>
+    </div>
+    <div id="barra-sesion" hidden>
+      <span id="quien"></span>
+      <button id="salir" class="secundario">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="mensaje" role="status" hidden></p>
+
+    <section id="vista-login" class="tarjeta estrecha">
+      <h2>Iniciar sesión</h2>
+      <form id="form-login">
+        <label>Usuario <input id="usuario" autocomplete="username"></label>
+        <label>Clave <input id="clave" type="password" autocomplete="current-password"></label>
+        <button id="entrar">Entrar</button>
+      </form>
+      <p class="nota">Usuarios de prueba: ana, luis, rosa y tesoreria (claves en el README).</p>
+    </section>
+
+    <section id="vista-panel" hidden>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <h2>Mi saldo</h2>
+          <p id="saldo" class="cifra"></p>
+        </article>
+        <article class="tarjeta">
+          <h2>Transferir</h2>
+          <form id="form-transferir">
+            <label>Destino <select id="destino"></select></label>
+            <label>Monto (S/) <input id="monto" inputmode="decimal" placeholder="25.00"></label>
+            <button id="transferir">Transferir</button>
+          </form>
+        </article>
+      </div>
+
+      <article class="tarjeta" id="panel-admin" hidden>
+        <h2>Administración</h2>
+        <p>Dinero total en el sistema: <strong id="total"></strong></p>
+        <table><thead><tr><th>Cuenta</th><th>Rol</th><th class="num">Saldo</th></tr></thead><tbody id="tabla-cuentas"></tbody></table>
+        <form id="form-recargar" class="en-linea">
+          <label>Recargar a <select id="rec-destino"></select></label>
+          <label>Monto (S/) <input id="rec-monto" inputmode="decimal" placeholder="10.00"></label>
+          <button id="recargar">Recargar</button>
+        </form>
+      </article>
+
+      <article class="tarjeta">
+        <h2>Últimos movimientos</h2>
+        <table><thead><tr><th>Tipo</th><th>De</th><th>Para</th><th class="num">Monto</th></tr></thead><tbody id="movimientos"></tbody></table>
+      </article>
+    </section>
+  </main>
+
+  <footer>Las reglas de sesión y de dinero están probadas con Verus. La base de datos, bcrypt, los tokens y esta pantalla se comprueban con pruebas.</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

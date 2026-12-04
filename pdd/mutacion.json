@@ -9,7 +9,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.78
+  "segundos": 1.62
  },
  {
   "clausula": "L2",
@@ -22,7 +22,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.71
+  "segundos": 1.3
  },
  {
   "clausula": "L3",
@@ -34,7 +34,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.81
+  "segundos": 1.3
  },
  {
   "clausula": "L4",
@@ -46,7 +46,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.77
+  "segundos": 1.32
  },
  {
   "clausula": "L5",
@@ -58,7 +58,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.71
+  "segundos": 1.44
  },
  {
   "clausula": "L6",
@@ -70,7 +70,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.7
+  "segundos": 1.43
  },
  {
   "clausula": "L7",
@@ -82,7 +82,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.95
+  "segundos": 1.59
  },
  {
   "clausula": "L8",
@@ -95,7 +95,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.69
+  "segundos": 1.52
  },
  {
   "clausula": "L9",
@@ -107,7 +107,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.66
+  "segundos": 1.43
  },
  {
   "clausula": "L10",
@@ -119,7 +119,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.79
+  "segundos": 1.65
  },
  {
   "clausula": "N1",
@@ -131,7 +131,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.6
+  "segundos": 1.39
  },
  {
   "clausula": "N2",
@@ -143,7 +143,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.57
+  "segundos": 1.49
  },
  {
   "clausula": "T1",
@@ -156,7 +156,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.75
+  "segundos": 1.63
  },
  {
   "clausula": "T2",
@@ -170,7 +170,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 2.0
+  "segundos": 1.91
  },
  {
   "clausula": "T3",
@@ -182,7 +182,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 2.27
+  "segundos": 1.78
  },
  {
   "clausula": "T4",
@@ -195,7 +195,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.69
+  "segundos": 1.85
  },
  {
   "clausula": "T5",
@@ -208,7 +208,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 2.24
+  "segundos": 1.9
  },
  {
   "clausula": "T6",
@@ -218,7 +218,7 @@
   "mensajes": [
    "assertion failed"
   ],
-  "segundos": 2.19
+  "segundos": 1.68
  },
  {
   "clausula": "T7",
@@ -230,7 +230,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.93
+  "segundos": 1.45
  },
  {
   "clausula": "P1",
@@ -242,7 +242,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.61
+  "segundos": 1.47
  },
  {
   "clausula": "P2",
@@ -255,7 +255,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.9
+  "segundos": 1.59
  },
  {
   "clausula": "P3",
@@ -268,7 +268,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 2.09
+  "segundos": 1.54
  },
  {
   "clausula": "P4",
@@ -282,7 +282,7 @@
    "assertion failed",
    "postcondition not satisfied"
   ],
-  "segundos": 1.98
+  "segundos": 1.39
  },
  {
   "clausula": "P5",
@@ -294,7 +294,7 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 1.7
+  "segundos": 1.55
  },
  {
   "clausula": "P6",
@@ -304,7 +304,7 @@
   "mensajes": [
    "assertion failed"
   ],
-  "segundos": 1.71
+  "segundos": 1.53
  },
  {
   "clausula": "P7",
@@ -316,6 +316,6 @@
   "mensajes": [
    "postcondition not satisfied"
   ],
-  "segundos": 2.18
+  "segundos": 1.48
  }
 ]

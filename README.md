@@ -71,11 +71,3 @@ Solo para ejecutar la aplicación (sin verificar) basta Rust.
 
 El servidor escucha solo en `127.0.0.1`. No está pensado para producción (ver brechas
 abiertas en `pdd/07-revision-de-brechas.md`).
-
-## Video demostrativo
-
-[`video/demo-cajacampus-pdd.mp4`](video/demo-cajacampus-pdd.mp4)
-
-## Autor
-
-Gersson André Huichi Santander — Escuela Profesional de Ingeniería de Sistemas, UNSA (Arequipa), 2026.
